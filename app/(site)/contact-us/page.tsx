@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Button from "../components/button";
-import ServiceRequestForm from "../components/service-request-form";
+import Button from "@/app/components/button";
+import ServiceRequestForm from "@/app/components/service-request-form";
 
 export const metadata: Metadata = {
   title: "Contact Us",

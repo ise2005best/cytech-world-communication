@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Button from "../components/button";
-import CatalogueRequestForm from "../components/catalogue-request-form";
+import Button from "@/app/components/button";
+import CatalogueRequestForm from "@/app/components/catalogue-request-form";
 import { X } from "lucide-react";
 
 export const metadata: Metadata = {

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Button from "../components/button";
-import PortfolioCarousel from "../components/portfolio-carousel";
+import Button from "@/app/components/button";
+import PortfolioCarousel from "@/app/components/portfolio-carousel";
 import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Portfolio",

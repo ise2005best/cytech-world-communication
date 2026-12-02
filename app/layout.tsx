@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
 import StructuredData from "./components/structured-data";
 
 const geistSans = Geist({
@@ -66,9 +64,7 @@ export default function RootLayout({
     >
       <StructuredData />
       <Analytics/>
-      <Navbar />
       <body className="min-h-full flex flex-col">{children}</body>
-      <Footer/>
     </html>
   );
 }

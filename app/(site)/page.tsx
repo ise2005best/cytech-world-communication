@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HomeContent from "./components/home-content";
+import HomeContent from "@/app/components/home-content";
 
 export const metadata: Metadata = {
   title: "Premium Event Production & Equipment in Lagos, Nigeria",

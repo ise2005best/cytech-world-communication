@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Button from "../components/button";
+import Button from "@/app/components/button";
 
 export const metadata: Metadata = {
   title: "About Us",
