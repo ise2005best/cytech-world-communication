@@ -24,8 +24,8 @@ const slides: PortfolioSlide[] = [
   },
   {
     src: "/assets/portfolio-images/navy_70th.png",
-    alt: "NAVY 7OTH ANNIVERSARY",
-    title: "NAVY 7OTH ANNIVERSARY",
+    alt: "NAVY 70TH ANNIVERSARY",
+    title: "NAVY 70TH ANNIVERSARY",
     description:
       "The team delivered full-stack production — sound, stage and structure, lighting, and screens — for the International Fleet Review at Eko Atlantic Waterfront, the centrepiece event of the Nigerian Navy's 70th anniversary celebrations in 2026. Staged for a mixed indoor-outdoor audience that included President Bola Tinubu, naval chiefs, and international delegations alongside a fleet parade of vessels from Nigeria and partner nations, the event demanded state-occasion precision on a compressed build timeline. Cytech delivered the complete production stack on schedule, reinforcing the company's readiness to execute at the highest levels of national ceremony.",
   },
