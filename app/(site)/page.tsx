@@ -6,7 +6,7 @@ import { pageMetadata } from "@/sanity/lib/metadata";
 import { HOME_QUERY } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const home = await sanityFetch(HOME_QUERY);
+  const home = await sanityFetch(HOME_QUERY, {}, { stega: false });
   return pageMetadata(home?.seo, "/");
 }
 

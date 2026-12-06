@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
+import { stegaClean } from "next-sanity";
 import type { SETTINGS_QUERY_RESULT } from "@/sanity/types";
 
 const socialIcons = {
@@ -32,14 +33,14 @@ const Footer = ({ settings }: { settings: SETTINGS_QUERY_RESULT }) => {
 
           <div className="mt-auto flex flex-row gap-5 pt-8">
             {settings?.socialLinks?.map((link) => {
-              const Icon = socialIcons[link.platform];
+              const Icon = socialIcons[stegaClean(link.platform)];
               return (
                 <a
                   key={link._key}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={link.platform}
+                  aria-label={stegaClean(link.platform)}
                 >
                   <Icon
                     className="text-[#474747] transition duration-300"
@@ -91,7 +92,7 @@ const Footer = ({ settings }: { settings: SETTINGS_QUERY_RESULT }) => {
             </p>
             {settings?.phone && (
               <Link
-                href={`tel:${settings.phone}`}
+                href={`tel:${stegaClean(settings.phone)}`}
                 className="font-secondary font-medium uppercase text-sm transition duration-300 hover:text-white"
               >
                 {settings.phone}

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/sanity/lib/metadata";
 import { ABOUT_QUERY } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const about = await sanityFetch(ABOUT_QUERY);
+  const about = await sanityFetch(ABOUT_QUERY, {}, { stega: false });
   return pageMetadata(about?.seo, "/about-us");
 }
 

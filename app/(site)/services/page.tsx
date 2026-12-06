@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { X } from "lucide-react";
+import { stegaClean } from "next-sanity";
 import Button from "@/app/components/button";
 import CatalogueRequestForm from "@/app/components/catalogue-request-form";
 import CtaBand from "@/app/components/cta-band";
@@ -10,7 +11,7 @@ import { pageMetadata } from "@/sanity/lib/metadata";
 import { SERVICES_QUERY } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const services = await sanityFetch(SERVICES_QUERY);
+  const services = await sanityFetch(SERVICES_QUERY, {}, { stega: false });
   return pageMetadata(services?.seo, "/services");
 }
 
@@ -80,7 +81,7 @@ const Services = async () => {
             </p>
             <div className="w-full md:max-w-3xl xl:max-w-4xl">
               <CatalogueRequestForm
-                categories={services.catalogueCategories}
+                categories={stegaClean(services.catalogueCategories)}
               />
             </div>
           </div>

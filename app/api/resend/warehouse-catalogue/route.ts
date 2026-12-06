@@ -21,9 +21,11 @@ export async function POST(req: Request) {
     }
     const { fullName, email, equipment } = validationResult.data;
     // The category must match an Equipment catalogue in Sanity.
-    const catalogue = await sanityFetch(CATALOGUE_BY_TITLE_QUERY, {
-      title: equipment,
-    });
+    const catalogue = await sanityFetch(
+      CATALOGUE_BY_TITLE_QUERY,
+      { title: equipment },
+      { stega: false }
+    );
     if (!catalogue?.url) {
       return NextResponse.json(
         {

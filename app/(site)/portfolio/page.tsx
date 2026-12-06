@@ -9,7 +9,7 @@ import { pageMetadata } from "@/sanity/lib/metadata";
 import { PORTFOLIO_QUERY } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const portfolio = await sanityFetch(PORTFOLIO_QUERY);
+  const portfolio = await sanityFetch(PORTFOLIO_QUERY, {}, { stega: false });
   return pageMetadata(portfolio?.seo, "/portfolio");
 }
 

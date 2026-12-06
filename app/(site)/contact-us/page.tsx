@@ -7,7 +7,7 @@ import { pageMetadata } from "@/sanity/lib/metadata";
 import { CONTACT_QUERY } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const contact = await sanityFetch(CONTACT_QUERY);
+  const contact = await sanityFetch(CONTACT_QUERY, {}, { stega: false });
   return pageMetadata(contact?.seo, "/contact-us");
 }
 

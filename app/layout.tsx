@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://cytechworld.com";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await sanityFetch(SETTINGS_QUERY);
+  const settings = await sanityFetch(SETTINGS_QUERY, {}, { stega: false });
   const siteName = settings?.siteName ?? "Cytech World Communication";
   const title = settings?.defaultSeo.title ?? siteName;
   const description = settings?.defaultSeo.description;

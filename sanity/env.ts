@@ -17,3 +17,11 @@ function assertValue<T>(value: T | undefined, errorMessage: string): T {
   }
   return value;
 }
+
+/**
+ * Server-only token (viewer role) for reading drafts in draft mode.
+ * Never prefix it with NEXT_PUBLIC_.
+ */
+export const readToken = process.env.SANITY_API_READ_TOKEN || "";
+
+export const studioUrl = "/studio";
