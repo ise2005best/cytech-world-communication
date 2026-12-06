@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDown } from "lucide-react";
-import { equipmentCategories,CatalogueRequestValues, catalogueRequestSchema } from "../lib/schemas/catalogue-request";
+import {
+  type CatalogueRequestValues,
+  catalogueRequestSchema,
+} from "../lib/schemas/catalogue-request";
 
 const fieldClassName =
   "w-full rounded-md border border-white bg-transparent px-4 pb-2 pt-6 font-secondary text-sm text-white outline-none transition duration-300 focus:border-primary";
@@ -12,7 +15,7 @@ const floatingLabelClassName =
   "absolute left-4 top-1 font-secondary text-xs font-light uppercase text-white";
 const errorClassName = "font-secondary text-xs text-primary";
 
-const CatalogueRequestForm = () => {
+const CatalogueRequestForm = ({ categories }: { categories: string[] }) => {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -107,7 +110,7 @@ const CatalogueRequestForm = () => {
             <option value="" disabled>
               {""}
             </option>
-            {equipmentCategories.map((category) => (
+            {categories.map((category) => (
               <option key={category} value={category}>
                 {category}
               </option>

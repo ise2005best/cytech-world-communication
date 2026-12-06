@@ -1,35 +1,12 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
-import { readFile, stat } from "fs/promises";
-import path from "path";
 import CatalogueRequestTemplate from "@/app/components/emails/catalogue-request-template";
 import { catalogueRequestSchema } from "@/app/lib/schemas/catalogue-request";
+import { sanityFetch } from "@/sanity/lib/client";
+import { CATALOGUE_BY_TITLE_QUERY } from "@/sanity/lib/queries";
 
 const resend = new Resend(process.env.RESEND_API_KEY!);
-
-// Define a mapping of equipment categories to their corresponding catalogue files (source and attachment name)
-const catalogueFiles: Record<
-  z.infer<typeof catalogueRequestSchema>["equipment"],
-  { source: string; attachmentName: string }
-> = {
-  "Sound Systems": {
-    source: "CYTECH_SOUND_2026_INVENTORY 2.pdf",
-    attachmentName: "Cytech-Sound-Systems-Catalogue.pdf",
-  },
-  "Lighting Equipment & Fixtures": {
-    source: "CYTECH_LIGHT_2026_INVENTORY.pdf",
-    attachmentName: "Cytech-Lighting-Catalogue.pdf",
-  },
-  "Staging & Structures": {
-    source: "CYTECH_STRUCTURES_2026_INVENTORY.pdf",
-    attachmentName: "Cytech-Structures-Catalogue.pdf",
-  },
-  "Stage & Scaffolding Equipments": {
-    source: "CYTECH_STAGE_SCAFFOLDING_2026_INVENTORY.pdf",
-    attachmentName: "Cytech-Stage-Scaffolding-Catalogue.pdf",
-  },
-};
 
 export async function POST(req: Request) {
   try {
@@ -43,18 +20,29 @@ export async function POST(req: Request) {
       );
     }
     const { fullName, email, equipment } = validationResult.data;
-    const catalogueFile = catalogueFiles[equipment]
-    const filePath = path.join(
-      process.cwd(),
-      "public",
-      "pdfs",
-      catalogueFile.source
-    );
-    // convert the file to a buffer so it can be attached to the email
-    const [fileBuffer] = await Promise.all([
-      readFile(filePath),
-      stat(filePath),
-    ]);
+    // The category must match an Equipment catalogue in Sanity.
+    const catalogue = await sanityFetch(CATALOGUE_BY_TITLE_QUERY, {
+      title: equipment,
+    });
+    if (!catalogue?.url) {
+      return NextResponse.json(
+        {
+          error: "An Error occured",
+          details: { properties: { equipment: { errors: ["Select an equipment category"] } } },
+        },
+        { status: 400 }
+      );
+    }
+
+    // Download the PDF so it can be attached to the email. Not cached: the
+    // files are large and only needed once per request.
+    const fileResponse = await fetch(catalogue.url, { cache: "no-store" });
+    if (!fileResponse.ok) {
+      throw new Error(
+        `Failed to download catalogue "${equipment}": ${fileResponse.status}`
+      );
+    }
+    const fileBuffer = Buffer.from(await fileResponse.arrayBuffer());
 
     const { data, error } = await resend.emails.send({
       from: "Cytech World Communication <no-reply@cytechworld.com>",
@@ -67,7 +55,7 @@ export async function POST(req: Request) {
       }),
       attachments: [
         {
-          filename: catalogueFile.attachmentName,
+          filename: catalogue.attachmentName,
           content: fileBuffer,
         },
       ],
