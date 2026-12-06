@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typegen": "sanity schema extract --path sanity/extract.json --enforce-required-fields --force && sanity typegen generate",
+    "seed:sanity": "sanity exec scripts/seed-sanity.ts --with-user-token"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",
