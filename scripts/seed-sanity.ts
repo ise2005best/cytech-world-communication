@@ -9,6 +9,11 @@
  * only creates documents that don't exist yet, leaving edits made in the
  * Studio alone. Pass --replace to overwrite them with the content below.
  * Sanity de-duplicates uploaded files, so re-running doesn't create copies.
+ *
+ * The images and PDFs it uploads were deleted from /public once they were in
+ * Sanity. To run it again (e.g. into a fresh dataset), first restore them:
+ *
+ *   git checkout cae979d -- public/assets public/logos/trusted-partners public/pdfs
  */
 import { createReadStream } from "node:fs";
 import { access } from "node:fs/promises";
