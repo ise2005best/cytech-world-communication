@@ -5,9 +5,11 @@
  */
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
+import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { apiVersion, dataset, projectId } from "./sanity/env";
 import { schemaTypes, singletonTypeNames } from "./sanity/schemaTypes";
+import { locations, mainDocuments } from "./sanity/presentation";
 import { structure } from "./sanity/structure";
 
 const singletonActions = new Set(["publish", "discardChanges", "restore"]);
@@ -33,6 +35,13 @@ export default defineConfig({
   },
   plugins: [
     structureTool({ structure }),
+    presentationTool({
+      title: "Preview",
+      resolve: { locations, mainDocuments },
+      previewUrl: {
+        previewMode: { enable: "/api/draft-mode/enable" },
+      },
+    }),
     visionTool({ defaultApiVersion: apiVersion }),
   ],
 });
