@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
-const Footer = () => {
+import { stegaClean } from "next-sanity";
+import type { SETTINGS_QUERY_RESULT } from "@/sanity/types";
+
+const socialIcons = {
+  instagram: FaInstagram,
+  youtube: FaYoutube,
+};
+
+const Footer = ({ settings }: { settings: SETTINGS_QUERY_RESULT }) => {
   return (
     <div>
       <div className="bg-[#141414] flex flex-row md:gap-10 gap-4 px-2 py-10 md:px-8">
@@ -16,7 +24,7 @@ const Footer = () => {
           />
           <div className="flex flex-col gap-2 mt-6">
             <p className="font-tertiary capitalize text-sm font-light text-[#474747]">
-              © 2026 cytech world communication,
+              © {new Date().getFullYear()} {settings?.copyrightHolder},
             </p>
             <p className="font-tertiary capitalize text-sm font-light text-[#474747]">
               All Rights Reserved.
@@ -24,26 +32,23 @@ const Footer = () => {
           </div>
 
           <div className="mt-auto flex flex-row gap-5 pt-8">
-            <a
-              href="https://www.instagram.com/cytech.world?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaInstagram
-                className="text-[#474747] transition duration-300"
-                size={24}
-              />
-            </a>
-            <a
-              href="https://www.youtube.com/c/CytechWorldCommunication"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaYoutube
-                className="text-[#474747] transition duration-300"
-                size={24}
-              />
-            </a>
+            {settings?.socialLinks?.map((link) => {
+              const Icon = socialIcons[stegaClean(link.platform)];
+              return (
+                <a
+                  key={link._key}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={stegaClean(link.platform)}
+                >
+                  <Icon
+                    className="text-[#474747] transition duration-300"
+                    size={24}
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
         <div className="flex w-1/2 md:flex-row flex-col gap-6 text-[#474747] md:w-3/5 xl:gap-16 md:gap-6">
@@ -85,18 +90,22 @@ const Footer = () => {
             <p className="font-secondary font-medium uppercase text-sm ">
               Contact Us
             </p>
-            <Link
-              href="tel:+2348023424402"
-              className="font-secondary font-medium uppercase text-sm transition duration-300 hover:text-white"
-            >
-              +2348023424402
-            </Link>
-            <Link
-              href="mailto:cytechsound@yahoo.com"
-              className="font-secondary font-medium uppercase text-sm transition duration-300 hover:text-white"
-            >
-              cytechsound@yahoo.com
-            </Link>
+            {settings?.phone && (
+              <Link
+                href={`tel:${stegaClean(settings.phone)}`}
+                className="font-secondary font-medium uppercase text-sm transition duration-300 hover:text-white"
+              >
+                {settings.phone}
+              </Link>
+            )}
+            {settings?.email && (
+              <Link
+                href={`mailto:${settings.email}`}
+                className="font-secondary font-medium uppercase text-sm transition duration-300 hover:text-white"
+              >
+                {settings.email}
+              </Link>
+            )}
           </div>
            <div className="flex flex-col gap-3">
             <p className="font-secondary font-medium uppercase text-sm ">
@@ -105,7 +114,7 @@ const Footer = () => {
             <p
               className="font-secondary font-medium uppercase xl:max-w-5/6 text-sm "
             >
-              23 Col. Asieluwe St, Ifako-Ijaiye, Lagos 101232, Lagos
+              {settings?.address?.display}
             </p>
            
           </div>

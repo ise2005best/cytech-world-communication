@@ -1,22 +1,22 @@
 import { X } from "lucide-react";
-import Image from "next/image";
+import SanityImage from "./sanity-image";
 
 interface PortfolioModalProps {
   isOpen: boolean;
   onClose: () => void;
   description: string;
   title: string;
-  imageUrl: string;
+  image: React.ComponentProps<typeof SanityImage>["image"];
 }
 
-const PortfolioModal = ({ isOpen, onClose, description, title, imageUrl }: PortfolioModalProps) => {
+const PortfolioModal = ({ isOpen, onClose, description, title, image }: PortfolioModalProps) => {
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
       <div className="relative w-full max-w-4xl min-h-[50vh] overflow-hidden rounded-2xl bg-[#1E1E1E]">
-        <Image
-          src={imageUrl}
+        <SanityImage
+          image={image}
           alt={title}
           fill
           sizes="100vw"
